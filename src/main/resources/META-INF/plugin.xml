@@ -1,0 +1,18 @@
+<idea-plugin>
+  <id>local.callflow.idea</id>
+  <name>CallFlow</name>
+  <vendor>CallFlow Local</vendor>
+  <version>0.5.0</version>
+  <idea-version since-build="263" until-build="263.*"/>
+  <description>在 Java 方法上查看业务调用链，跟踪接口实现，按需展开上下游并跳转源码。仅在本地分析。</description>
+  <depends>com.intellij.modules.platform</depends>
+  <depends>com.intellij.java</depends>
+  <extensions defaultExtensionNs="com.intellij">
+    <toolWindow id="CallFlow" anchor="bottom" canCloseContents="true" factoryClass="callflow.CallFlowFactory"/>
+  </extensions>
+  <actions>
+    <action id="CallFlow.Analyze" class="callflow.AnalyzeAction" text="查看业务调用链 (CallFlow)" description="分析当前 Java 方法的上下游">
+      <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+    </action>
+  </actions>
+</idea-plugin>
